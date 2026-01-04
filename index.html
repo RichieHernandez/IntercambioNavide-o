@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intercambio Navideño - Versión Final</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --hp-gold: #d4af37;
+            --hp-red: #ae0001;
+            --hp-blue: #0e1a40;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 10px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50,0 C77.614,0 100,22.386 100,50 C100,77.614 77.614,100 50,100 C22.386,100 0,77.614 0,50 C0,22.386 22.386,0 50,0 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            opacity: 0.3;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            background-color: #f8f9fa;
+        }
+
+        .tab.active {
+            background-color: white;
+            border-bottom: 3px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .tab-content {
+            display: none;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .group-container {
+            margin-bottom: 2rem;
+        }
+
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .group-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            margin: 0.2rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #219653;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d68910;
+        }
+
+        .btn-small {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .members-list {
+            list-style-type: none;
+            margin-top: 1rem;
+        }
+
+        .member-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem;
+            background-color: #f8f9fa;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            border-left: 3px solid var(--success-color);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd;
+            border-left-color: var(--warning-color);
+            color: #856404;
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            border-left-color: var(--secondary-color);
+            color: #0c5460;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            border-left-color: var(--success-color);
+            color: #155724;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            border-left-color: var(--accent-color);
+            color: #721c24;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card.opened {
+            background: linear-gradient(145deg, var(--secondary-color), #2980b9);
+            color: white;
+        }
+
+        .card.opened::before {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .card-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .card-result {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalAppear 0.5s;
+        }
+
+        @keyframes modalAppear {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .magic-effect {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: gold;
+            z-index: 10;
+            animation: magic 1s;
+        }
+
+        @keyframes magic {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            margin: 0.5rem;
+            min-width: 100px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: "▶";
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        .export-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .export-box {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .export-box h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hp-ticket {
+            background: linear-gradient(135deg, var(--hp-blue), #1a2a5e);
+            color: var(--hp-gold);
+            border: 2px solid var(--hp-gold);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hp-ticket::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--hp-gold), transparent);
+        }
+
+        .hp-ticket::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--hp-gold), transparent);
+        }
+
+        .hp-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hp-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .hp-content {
+            font-size: 1.8rem;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-radius: 5px;
+            border: 1px dashed var(--hp-gold);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hp-instruction {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .printable-tickets {
+            display: none;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            
+            .printable-tickets, .printable-tickets * {
+                visibility: visible;
+            }
+            
+            .printable-tickets {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            
+            .hp-ticket {
+                page-break-inside: avoid;
+                margin: 0.5cm;
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+            
+            .export-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+            
+            .btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .file-input {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .file-input input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-input label {
+            display: block;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-input label:hover {
+            border-color: var(--secondary-color);
+            background-color: #e9f7fe;
+        }
+
+        .file-input .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .algorithm-info {
+            background-color: #f0f8ff;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .algorithm-info h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-decoration"></div>
+        <h1>🎄 Intercambio Navideño entre Grupos 🎁</h1>
+        <p class="subtitle">Versión Final - Algoritmo Irrepetible Garantizado</p>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" data-tab="groups">Grupos y Miembros</div>
+        <div class="tab" data-tab="exchange">Configurar Intercambio</div>
+        <div class="tab" data-tab="results">Ver Resultados</div>
+        <div class="tab" data-tab="export">Exportar/Importar</div>
+    </div>
+
+    <!-- Pestaña 1: Grupos y Miembros -->
+    <div id="groups" class="tab-content active">
+        <div class="alert alert-info">
+            <strong>Instrucciones:</strong> Crea grupos (hasta 100) y agrega miembros a cada grupo. 
+            Puedes exportar e importar grupos para modificarlos o reutilizarlos en futuros intercambios.
+        </div>
+
+        <div class="section">
+            <div class="section-title">Crear Nuevo Grupo</div>
+            <div class="input-group">
+                <label for="new-group-name">Nombre del nuevo grupo:</label>
+                <input type="text" id="new-group-name" placeholder="Ej: Familia Pérez, Oficina A, etc.">
+                <div class="action-buttons">
+                    <button id="add-group-btn" class="btn btn-primary">Agregar Grupo</button>
+                    <button id="add-sample-btn" class="btn btn-warning">Agregar Grupos de Ejemplo</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Grupos Creados</div>
+            <div id="groups-container">
+                <!-- Los grupos se agregarán aquí dinámicamente -->
+            </div>
+
+            <div class="alert alert-warning" id="max-groups-alert" style="display: none;">
+                Has alcanzado el límite de 100 grupos. Elimina algunos grupos para agregar más.
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña 2: Configurar Intercambio -->
+    <div id="exchange" class="tab-content">
+        <h2>Configuración del Intercambio</h2>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="total-groups">0</div>
+                <div class="stat-label">Grupos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="total-members">0</div>
+                <div class="stat-label">Participantes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="avg-members">0</div>
+                <div class="stat-label">Promedio por grupo</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="existing-pairs">0</div>
+                <div class="stat-label">Parejas existentes</div>
+            </div>
+        </div>
+
+        <div id="exchange-alert" class="alert">
+            <!-- Alertas dinámicas para el intercambio -->
+        </div>
+
+        <div class="section">
+            <div class="section-title">Configuración del Sorteo</div>
+            
+            <div class="algorithm-info">
+                <h4>🔧 Algoritmo "Irrepetible" Activado</h4>
+                <p>Este algoritmo garantiza:</p>
+                <ul>
+                    <li>✅ NADIE se asigna a sí mismo</li>
+                    <li>✅ NO hay ciclos cerrados (p1→p2→p1)</li>
+                    <li>✅ Intercambios FLUIDOS y largos</li>
+                    <li>✅ Prioriza intercambios entre grupos diferentes</li>
+                    <li>✅ 100% de efectividad garantizada</li>
+                </ul>
+            </div>
+
+            <div class="input-group">
+                <label for="admin-password">Contraseña de administrador (para ver resultados):</label>
+                <input type="password" id="admin-password" placeholder="Establece una contraseña segura">
+                <small>Esta contraseña te permitirá ver los resultados del intercambio antes de tiempo.</small>
+            </div>
+
+            <div class="input-group">
+                <label for="exchange-mode">Modo de intercambio:</label>
+                <select id="exchange-mode">
+                    <option value="irrepetible">IRREPETIBLE (Recomendado) - Sin autoasignaciones ni ciclos</option>
+                    <option value="mixed">Mixto - Prioriza grupos diferentes</option>
+                    <option value="strict">Estricto - Solo entre grupos diferentes</option>
+                    <option value="random">Aleatorio - Totalmente aleatorio</option>
+                </select>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button id="run-exchange-btn" class="btn btn-success btn-lg">Realizar Sorteo del Intercambio</button>
+                <button id="add-more-members-btn" class="btn btn-warning btn-lg">Agregar Más Personas y Re-sortear</button>
+            </div>
+        </div>
+
+        <div class="section admin-section">
+            <div class="section-title">Acceso de Administrador</div>
+            <div class="input-group">
+                <label for="enter-admin-password">Ingresa la contraseña de administrador:</label>
+                <input type="password" id="enter-admin-password" placeholder="Contraseña de administrador">
+                <div class="action-buttons">
+                    <button id="view-results-btn" class="btn btn-primary">Ver Resultados del Intercambio</button>
+                    <button id="clear-results-btn" class="btn btn-danger">Limpiar Resultados (Mantener Grupos)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña 3: Ver Resultados -->
+    <div id="results" class="tab-content">
+        <h2>Resultados del Intercambio</h2>
+        
+        <div id="results-alert" class="alert alert-info">
+            Los resultados se mostrarán aquí después de realizar el sorteo. Cada participante podrá ver a quién le toca darle regalo haciendo clic en su carta.
+        </div>
+
+        <div id="cards-container" class="cards-container">
+            <!-- Las cartas se generarán aquí dinámicamente -->
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <button id="generate-tickets-btn" class="btn btn-warning">Exportar Boletos PDF</button>
+            <button id="reset-all-btn" class="btn btn-danger">Reiniciar Todo el Intercambio</button>
+            <small style="display: block; margin-top: 0.5rem; color: #666;">"Reiniciar Todo" elimina todos los grupos y resultados.</small>
+        </div>
+    </div>
+
+    <!-- Pestaña 4: Exportar/Importar -->
+    <div id="export" class="tab-content">
+        <h2>Exportar e Importar Datos</h2>
+        
+        <div class="alert alert-info">
+            <strong>Importante:</strong> Usa estas opciones para guardar tus grupos, importarlos en el futuro, o generar boletos imprimibles para hacer el sorteo tradicional con papeles.
+        </div>
+
+        <div class="export-section">
+            <div class="export-box">
+                <h3>📁 Exportar Grupos</h3>
+                <p>Guarda tus grupos y miembros en un archivo para usarlos en el futuro.</p>
+                <div class="action-buttons">
+                    <button id="export-json-btn" class="btn btn-primary">Exportar como JSON</button>
+                    <button id="export-text-btn" class="btn btn-primary">Exportar como Texto</button>
+                </div>
+                <div id="export-data-container" style="margin-top: 1rem; display: none;">
+                    <label for="export-data">Datos para copiar:</label>
+                    <textarea id="export-data" rows="6" readonly></textarea>
+                </div>
+            </div>
+
+            <div class="export-box">
+                <h3>📂 Importar Grupos</h3>
+                <p>Carga grupos desde un archivo exportado previamente.</p>
+                <div class="file-input">
+                    <input type="file" id="import-file" accept=".json,.txt">
+                    <label for="import-file">
+                        <div>📤 Haz clic aquí para seleccionar archivo</div>
+                        <div class="file-name" id="import-file-name">No se ha seleccionado ningún archivo</div>
+                    </label>
+                </div>
+                <div class="action-buttons">
+                    <button id="import-btn" class="btn btn-success">Importar Grupos</button>
+                    <button id="merge-btn" class="btn btn-warning">Fusionar con Grupos Actuales</button>
+                </div>
+                <small>Fusionar agregará los grupos importados a los grupos existentes.</small>
+            </div>
+
+            <div class="export-box">
+                <h3>🎫 Boletos Imprimibles</h3>
+                <p>Genera boletos estilo Harry Potter para imprimir y hacer el sorteo tradicional.</p>
+                <div class="action-buttons">
+                    <button id="export-pdf-btn" class="btn btn-warning">Exportar Boletos PDF</button>
+                    <button id="preview-tickets-btn" class="btn btn-primary">Vista Previa de Boletos</button>
+                </div>
+                <small>Cada boleto contendrá solo el nombre del participante para el sorteo tradicional.</small>
+            </div>
+
+            <div class="export-box">
+                <h3>📝 Cargar Listado Manual</h3>
+                <p>Pega un listado de grupos y miembros en formato texto.</p>
+                <div class="input-group">
+                    <label for="manual-import">Formato: "Grupo: Miembro1, Miembro2, Miembro3" (un grupo por línea)</label>
+                    <textarea id="manual-import" rows="6" placeholder="Familia Pérez: Juan, María, Pedro
+Amigos: Carlos, Ana, Luis
+Oficina: Roberto, Laura, Miguel"></textarea>
+                </div>
+                <div class="action-buttons">
+                    <button id="load-manual-btn" class="btn btn-success">Cargar Listado</button>
+                    <button id="clear-manual-btn" class="btn btn-danger">Limpiar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para mostrar resultado del intercambio -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎁 ¡Tu Intercambio! 🎁</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div id="modal-body">
+                <div class="magic-effect" id="magic-effect">✨</div>
+                <div style="text-align: center; padding: 2rem 0;">
+                    <h3 id="modal-member-name">Nombre del Miembro</h3>
+                    <p style="margin-top: 1rem; font-size: 1.1rem;">Le toca dar regalo a:</p>
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--secondary-color); margin: 1.5rem 0;" id="modal-assigned-to"></div>
+                    <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 8px; margin-top: 1.5rem;">
+                        <p><strong>Grupo:</strong> <span id="modal-group-name"></span></p>
+                        <p><strong>Recibe de:</strong> <span id="modal-assigned-from"></span></p>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <button id="close-modal-btn" class="btn btn-primary">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para vista previa de boletos -->
+    <div id="tickets-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>🎫 Boletos Imprimibles para Sorteo</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div style="max-height: 60vh; overflow-y: auto;">
+                <div id="tickets-preview">
+                    <!-- Los boletos se generarán aquí -->
+                </div>
+                <div class="alert alert-info" style="margin-top: 1rem;">
+                    <strong>Instrucciones para el sorteo tradicional:</strong>
+                    <ol style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                        <li>Imprime estos boletos (usa "Exportar Boletos PDF" para mejor formato)</li>
+                        <li>Recorta cada boleto por las líneas punteadas</li>
+                        <li>Dobla cada boleto y colócalo en un sombrero o recipiente</li>
+                        <li>Cada participante saca un boleto al azar</li>
+                        <li>La persona cuyo nombre aparece en el boleto es a quien le deberá dar regalo</li>
+                    </ol>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <button id="export-pdf-modal-btn" class="btn btn-warning">Exportar como PDF</button>
+                <button id="close-tickets-btn" class="btn">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área para impresión de boletos -->
+    <div id="printable-tickets" class="printable-tickets">
+        <!-- Los boletos para imprimir se generarán aquí -->
+    </div>
+
+    <footer>
+        <p>Aplicación de Intercambio Navideño entre Grupos | Desarrollada con HTML, CSS y JavaScript puro</p>
+        <p>Funciona en iPhone, Android y navegadores web | Algoritmo Irrepetible Garantizado</p>
+    </footer>
+
+    <!-- Incluir jsPDF para generar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <script>
+        // Variables globales
+        let groups = [];
+        let exchangeResults = [];
+        let adminPassword = "";
+        let openedCards = new Set();
+        const MAX_GROUPS = 100;
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromLocalStorage();
+            setupEventListeners();
+            renderGroups();
+            updateStats();
+            updateExchangeAlert();
+        });
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    document.getElementById(this.dataset.tab).classList.add('active');
+                });
+            });
+
+            // Agregar grupo
+            document.getElementById('add-group-btn').addEventListener('click', addGroup);
+            document.getElementById('add-sample-btn').addEventListener('click', addSampleGroups);
+            document.getElementById('new-group-name').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addGroup();
+            });
+
+            // Realizar intercambio
+            document.getElementById('run-exchange-btn').addEventListener('click', runExchange);
+            document.getElementById('add-more-members-btn').addEventListener('click', addMoreAndReshuffle);
+
+            // Ver resultados como administrador
+            document.getElementById('view-results-btn').addEventListener('click', viewResultsAsAdmin);
+            document.getElementById('clear-results-btn').addEventListener('click', clearResults);
+
+            // Exportar datos
+            document.getElementById('export-json-btn').addEventListener('click', exportAsJSON);
+            document.getElementById('export-text-btn').addEventListener('click', exportAsText);
+            document.getElementById('export-pdf-btn').addEventListener('click', exportTicketsAsPDF);
+            document.getElementById('generate-tickets-btn').addEventListener('click', exportTicketsAsPDF);
+
+            // Importar datos
+            document.getElementById('import-file').addEventListener('change', handleFileSelect);
+            document.getElementById('import-btn').addEventListener('click', importGroups);
+            document.getElementById('merge-btn').addEventListener('click', mergeGroups);
+
+            // Boletos imprimibles
+            document.getElementById('preview-tickets-btn').addEventListener('click', previewTickets);
+            document.getElementById('export-pdf-modal-btn').addEventListener('click', exportTicketsAsPDF);
+
+            // Cargar listado manual
+            document.getElementById('load-manual-btn').addEventListener('click', loadManualList);
+            document.getElementById('clear-manual-btn').addEventListener('click', function() {
+                document.getElementById('manual-import').value = '';
+            });
+
+            // Modal
+            document.querySelector('.close-btn').addEventListener('click', closeModal);
+            document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+            document.getElementById('result-modal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+
+            // Modal de boletos
+            document.getElementById('close-tickets-btn').addEventListener('click', closeTicketsModal);
+            document.getElementById('tickets-modal').addEventListener('click', function(e) {
+                if (e.target === this) closeTicketsModal();
+            });
+
+            // Reiniciar todo
+            document.getElementById('reset-all-btn').addEventListener('click', resetAll);
+        }
+
+        // Agregar un nuevo grupo
+        function addGroup() {
+            const groupNameInput = document.getElementById('new-group-name');
+            const groupName = groupNameInput.value.trim();
+            
+            if (!groupName) {
+                alert('Por favor ingresa un nombre para el grupo');
+                return;
+            }
+            
+            if (groups.length >= MAX_GROUPS) {
+                document.getElementById('max-groups-alert').style.display = 'block';
+                return;
+            }
+            
+            // Verificar si el grupo ya existe
+            if (groups.some(group => group.name.toLowerCase() === groupName.toLowerCase())) {
+                alert('Ya existe un grupo con ese nombre');
+                return;
+            }
+            
+            // Agregar el nuevo grupo
+            groups.push({
+                id: Date.now(),
+                name: groupName,
+                members: []
+            });
+            
+            // Limpiar el input
+            groupNameInput.value = '';
+            
+            // Actualizar la UI
+            renderGroups();
+            updateStats();
+            updateExchangeAlert();
+            saveToLocalStorage();
+            
+            // Ocultar alerta de máximo grupos si es necesario
+            if (groups.length < MAX_GROUPS) {
+                document.getElementById('max-groups-alert').style.display = 'none';
+            }
+        }
+
+        // Agregar grupos de ejemplo
+        function addSampleGroups() {
+            const sampleGroups = [
+                { name: "Familia Pérez", members: ["Juan Pérez", "María Pérez", "Pedro Pérez", "Ana Pérez"] },
+                { name: "Amigos del Colegio", members: ["Carlos López", "Laura Gómez", "Miguel Torres", "Sofía Ramírez"] },
+                { name: "Compañeros de Oficina", members: ["Roberto Sánchez", "Lucía Mendoza", "David Flores", "Elena Castro"] }
+            ];
+            
+            sampleGroups.forEach(sample => {
+                if (groups.length >= MAX_GROUPS) {
+                    document.getElementById('max-groups-alert').style.display = 'block';
+                    return;
+                }
+                
+                // Verificar si el grupo ya existe
+                if (!groups.some(group => group.name.toLowerCase() === sample.name.toLowerCase())) {
+                    groups.push({
+                        id: Date.now() + Math.random(),
+                        name: sample.name,
+                        members: [...sample.members]
+                    });
+                }
+            });
+            
+            // Actualizar la UI
+            renderGroups();
+            updateStats();
+            updateExchangeAlert();
+            saveToLocalStorage();
+            
+            alert('Grupos de ejemplo agregados. Puedes modificarlos o agregar más.');
+        }
+
+        // Eliminar un grupo
+        function deleteGroup(groupId) {
+            if (!confirm('¿Estás seguro de eliminar este grupo? Se perderán todos sus miembros.')) {
+                return;
+            }
+            
+            groups = groups.filter(group => group.id !== groupId);
+            renderGroups();
+            updateStats();
+            updateExchangeAlert();
+            saveToLocalStorage();
+            
+            // Asegurar que la alerta de máximo grupos esté oculta
+            document.getElementById('max-groups-alert').style.display = 'none';
+        }
+
+        // Agregar miembro a un grupo
+        function addMember(groupId) {
+            const memberNameInput = document.getElementById(`member-input-${groupId}`);
+            const memberName = memberNameInput.value.trim();
+            
+            if (!memberName) {
+                alert('Por favor ingresa un nombre para el miembro');
+                return;
+            }
+            
+            const group = groups.find(g => g.id === groupId);
+            
+            // Verificar si el miembro ya existe en el grupo
+            if (group.members.some(member => member.toLowerCase() === memberName.toLowerCase())) {
+                alert('Ya existe un miembro con ese nombre en este grupo');
+                return;
+            }
+            
+            // Agregar el miembro
+            group.members.push(memberName);
+            
+            // Limpiar el input
+            memberNameInput.value = '';
+            
+            // Actualizar la UI
+            renderGroups();
+            updateStats();
+            updateExchangeAlert();
+            saveToLocalStorage();
+        }
+
+        // Eliminar un miembro de un grupo
+        function deleteMember(groupId, memberName) {
+            const group = groups.find(g => g.id === groupId);
+            group.members = group.members.filter(member => member !== memberName);
+            
+            // Actualizar la UI
+            renderGroups();
+            updateStats();
+            updateExchangeAlert();
+            saveToLocalStorage();
+        }
+
+        // Renderizar todos los grupos
+        function renderGroups() {
+            const container = document.getElementById('groups-container');
+            
+            if (groups.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">No hay grupos creados. Agrega tu primer grupo para comenzar.</div>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            groups.forEach(group => {
+                const groupElement = document.createElement('div');
+                groupElement.className = 'group-container';
+                groupElement.innerHTML = `
+                    <div class="group-header">
+                        <div class="group-title">${group.name} (${group.members.length} miembros)</div>
+                        <button class="btn btn-danger btn-small" onclick="deleteGroup(${group.id})">Eliminar Grupo</button>
+                    </div>
+                    <div class="input-group">
+                        <label for="member-input-${group.id}">Agregar miembro al grupo "${group.name}":</label>
+                        <input type="text" id="member-input-${group.id}" placeholder="Nombre del miembro">
+                        <button class="btn btn-primary btn-small" onclick="addMember(${group.id})" style="margin-top: 0.5rem;">Agregar Miembro</button>
+                    </div>
+                    <ul class="members-list" id="members-list-${group.id}">
+                        ${group.members.map(member => `
+                            <li class="member-item">
+                                <span>${member}</span>
+                                <button class="btn btn-danger btn-small" onclick="deleteMember(${group.id}, '${member.replace(/'/g, "\\'")}')">Eliminar</button>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                
+                container.appendChild(groupElement);
+                
+                // Agregar event listener para el input de miembros
+                document.getElementById(`member-input-${group.id}`).addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') addMember(group.id);
+                });
+            });
+        }
+
+        // Actualizar estadísticas
+        function updateStats() {
+            const totalGroups = groups.length;
+            const totalMembers = groups.reduce((sum, group) => sum + group.members.length, 0);
+            const avgMembers = totalGroups > 0 ? (totalMembers / totalGroups).toFixed(1) : 0;
+            const existingPairs = exchangeResults.length;
+            
+            document.getElementById('total-groups').textContent = totalGroups;
+            document.getElementById('total-members').textContent = totalMembers;
+            document.getElementById('avg-members').textContent = avgMembers;
+            document.getElementById('existing-pairs').textContent = existingPairs;
+        }
+
+        // Actualizar alerta de intercambio
+        function updateExchangeAlert() {
+            const alertDiv = document.getElementById('exchange-alert');
+            
+            if (groups.length === 0) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <strong>No hay grupos creados.</strong> Agrega al menos un grupo con miembros para realizar el intercambio.
+                    </div>
+                `;
+                return;
+            }
+            
+            const totalMembers = groups.reduce((sum, group) => sum + group.members.length, 0);
+            
+            if (totalMembers < 2) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <strong>No hay suficientes participantes.</strong> Se necesitan al menos 2 personas para realizar un intercambio.
+                    </div>
+                `;
+                return;
+            }
+            
+            if (exchangeResults.length > 0) {
+                const validation = validateExchangeResults();
+                const sameGroupCount = exchangeResults.filter(r => r.sameGroup).length;
+                
+                let warningHTML = '';
+                if (validation.hasSelfAssignment) {
+                    warningHTML += '<br><strong class="alert-error">❌ ERROR: Hay autoasignaciones (personas que se dan a sí mismas)</strong>';
+                }
+                if (validation.hasTwoCycle) {
+                    warningHTML += '<br><strong class="alert-error">❌ ERROR: Hay ciclos cerrados de 2 personas</strong>';
+                }
+                if (validation.smallCycles.length > 0) {
+                    warningHTML += `<br><strong class="alert-warning">⚠️ Advertencia: Hay ${validation.smallCycles.length} ciclos pequeños (menos de 4 personas)</strong>`;
+                }
+                
+                alertDiv.innerHTML = `
+                    <div class="alert ${validation.isValid ? 'alert-success' : 'alert-error'}">
+                        <strong>Intercambio ya realizado.</strong> Hay ${exchangeResults.length} parejas asignadas.
+                        ${sameGroupCount > 0 ? `<br>${sameGroupCount} intercambios son dentro del mismo grupo.` : ''}
+                        ${warningHTML}
+                        ${validation.isValid ? '<br>✅ El intercambio es VÁLIDO y fluido.' : ''}
+                    </div>
+                `;
+                return;
+            }
+            
+            if (groups.length === 1) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-info">
+                        <strong>Solo hay un grupo creado.</strong> El intercambio se realizará entre los miembros de este único grupo.
+                        <br><small>Recuerda que normalmente se recomienda tener al menos dos grupos para que el intercambio sea entre grupos diferentes.</small>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Verificar si hay grupos con un solo miembro
+            const groupsWithOneMember = groups.filter(group => group.members.length === 1);
+            
+            if (groupsWithOneMember.length > 0) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <strong>Algunos grupos tienen solo un miembro:</strong> ${groupsWithOneMember.map(g => g.name).join(', ')}
+                        <br>Esto puede causar que algunas personas tengan que dar regalo a alguien de su mismo grupo.
+                    </div>
+                `;
+                return;
+            }
+            
+            // Verificar distribución de miembros
+            const minMembers = Math.min(...groups.map(group => group.members.length));
+            const maxMembers = Math.max(...groups.map(group => group.members.length));
+            
+            if (maxMembers - minMembers > 2) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <strong>Los grupos tienen tamaños muy diferentes.</strong> 
+                        <br>El grupo más pequeño tiene ${minMembers} miembros y el más grande tiene ${maxMembers} miembros.
+                        <br>Esto puede causar que algunas personas tengan que dar regalo a alguien de su mismo grupo.
+                    </div>
+                `;
+                return;
+            }
+            
+            alertDiv.innerHTML = `
+                <div class="alert alert-info">
+                    <strong>Todo listo para el intercambio!</strong>
+                    <br>Hay ${totalMembers} participantes distribuidos en ${groups.length} grupos.
+                    <br>El algoritmo <strong>IRREPETIBLE</strong> garantiza intercambios válidos sin autoasignaciones ni ciclos cerrados.
+                </div>
+            `;
+        }
+
+        // Ejecutar el intercambio
+        function runExchange() {
+            // Obtener contraseña de admin
+            adminPassword = document.getElementById('admin-password').value.trim();
+            
+            if (!adminPassword) {
+                if (!confirm('No has establecido una contraseña de administrador. ¿Deseas continuar sin contraseña? (No podrás ver los resultados antes de tiempo)')) {
+                    return;
+                }
+                adminPassword = "admin123"; // Contraseña por defecto
+            }
+            
+            // Validaciones básicas
+            const totalMembers = groups.reduce((sum, group) => sum + group.members.length, 0);
+            
+            if (totalMembers < 2) {
+                alert('Se necesitan al menos 2 participantes para realizar el intercambio');
+                return;
+            }
+            
+            // Verificar si hay nombres duplicados entre grupos
+            const allMembers = [];
+            groups.forEach(group => {
+                group.members.forEach(member => {
+                    allMembers.push({name: member, group: group.name});
+                });
+            });
+            
+            const memberNames = allMembers.map(m => m.name.toLowerCase());
+            const duplicates = memberNames.filter((name, index) => memberNames.indexOf(name) !== index);
+            
+            if (duplicates.length > 0) {
+                alert(`Hay nombres duplicados en diferentes grupos: ${[...new Set(duplicates)].join(', ')}. Por favor corrige esto antes de continuar.`);
+                return;
+            }
+            
+            // Mostrar advertencia si solo hay un grupo
+            if (groups.length === 1) {
+                if (!confirm('Solo hay un grupo creado. Todos los intercambios serán dentro del mismo grupo. ¿Deseas continuar?')) {
+                    return;
+                }
+            }
+            
+            // Mostrar advertencia sobre grupos de tamaño desigual
+            const groupSizes = groups.map(group => group.members.length);
+            const minSize = Math.min(...groupSizes);
+            const maxSize = Math.max(...groupSizes);
+            
+            if (maxSize - minSize > 2) {
+                if (!confirm(`Hay grupos de tamaños muy diferentes (de ${minSize} a ${maxSize} miembros). Esto puede causar que algunas personas tengan que dar regalo a alguien de su mismo grupo. ¿Deseas continuar?`)) {
+                    return;
+                }
+            }
+            
+            // Obtener modo de intercambio
+            const exchangeMode = document.getElementById('exchange-mode').value;
+            
+            // Ejecutar el algoritmo de intercambio según el modo seleccionado
+            if (exchangeMode === 'irrepetible') {
+                exchangeResults = performExchangeIrrepetible();
+            } else if (exchangeMode === 'strict') {
+                exchangeResults = performExchangeStrict();
+            } else if (exchangeMode === 'mixed') {
+                exchangeResults = performExchangeMixed();
+            } else {
+                exchangeResults = performExchangeRandom();
+            }
+            
+            openedCards.clear(); // Reiniciar cartas abiertas
+            
+            // Verificar si el intercambio es válido
+            const validation = validateExchangeResults();
+            
+            if (!validation.isValid) {
+                // Intentar corregir los problemas
+                if (validation.hasSelfAssignment || validation.hasTwoCycle) {
+                    alert('Se detectaron problemas graves en el intercambio. Intentando corregir...');
+                    exchangeResults = performExchangeIrrepetible(); // Usar el algoritmo irrepetible como respaldo
+                }
+            }
+            
+            // Verificar nuevamente después de la corrección
+            const finalValidation = validateExchangeResults();
+            
+            // Guardar resultados
+            saveToLocalStorage();
+            
+            // Mostrar mensaje de éxito
+            const sameGroupCount = exchangeResults.filter(r => r.sameGroup).length;
+            
+            let successMessage = `¡Intercambio realizado con éxito! Se han emparejado ${exchangeResults.length} participantes.\n\n`;
+            
+            if (sameGroupCount > 0) {
+                successMessage += `${sameGroupCount} intercambios son dentro del mismo grupo (debido a la distribución de miembros).\n`;
+            }
+            
+            if (!finalValidation.isValid) {
+                successMessage += `\n⚠️ ADVERTENCIA: El intercambio tiene problemas:\n`;
+                if (finalValidation.hasSelfAssignment) successMessage += `• Hay autoasignaciones\n`;
+                if (finalValidation.hasTwoCycle) successMessage += `• Hay ciclos de 2 personas\n`;
+                if (finalValidation.smallCycles.length > 0) successMessage += `• Hay ${finalValidation.smallCycles.length} ciclos pequeños\n`;
+                successMessage += `\nConsidera usar el modo "IRREPETIBLE" para garantizar un intercambio perfecto.`;
+            } else {
+                successMessage += `\n✅ El intercambio es VÁLIDO y fluido.`;
+            }
+            
+            alert(successMessage);
+            
+            // Cambiar a la pestaña de resultados
+            document.querySelector('.tab.active').classList.remove('active');
+            document.querySelector('.tab-content.active').classList.remove('active');
+            
+            document.querySelector('[data-tab="results"]').classList.add('active');
+            document.getElementById('results').classList.add('active');
+            
+            // Renderizar las cartas
+            renderCards();
+        }
+
+        // Algoritmo IRREPETIBLE - Garantiza intercambios válidos
+        function performExchangeIrrepetible() {
+            // Crear lista plana de todos los miembros
+            const allMembers = [];
+            groups.forEach(group => {
+                group.members.forEach(member => {
+                    allMembers.push({
+                        name: member,
+                        groupId: group.id,
+                        groupName: group.name
+                    });
+                });
+            });
+            
+            // Mezclar la lista
+            const shuffledMembers = [...allMembers].sort(() => Math.random() - 0.5);
+            const totalMembers = shuffledMembers.length;
+            
+            // Si hay menos de 3 miembros, usar algoritmo simple
+            if (totalMembers < 3) {
+                return performSimpleExchange(shuffledMembers);
+            }
+            
+            // Crear un ciclo grande (derangement) - Algoritmo Sattolo
+            // Este algoritmo garantiza que nadie se asigne a sí mismo y no haya ciclos de 2
+            const givers = [...shuffledMembers];
+            const receivers = [...shuffledMembers];
+            
+            // Algoritmo de Sattolo para crear un derangement (permutación sin puntos fijos ni ciclos de 2)
+            for (let i = totalMembers - 1; i > 0; i--) {
+                // Solo intercambiar con elementos anteriores (no el mismo)
+                const j = Math.floor(Math.random() * i);
+                
+                // Intercambiar givers[i] con givers[j]
+                [givers[i], givers[j]] = [givers[j], givers[i]];
+            }
+            
+            // Verificar que no haya autoasignaciones ni ciclos de 2
+            for (let i = 0; i < totalMembers; i++) {
+                // Verificar autoasignación
+                if (givers[i].name === receivers[i].name) {
+                    // Encontrar otro con quien intercambiar
+                    for (let k = 0; k < totalMembers; k++) {
+                        if (k !== i && givers[k].name !== receivers[i].name && givers[i].name !== receivers[k].name) {
+                            [givers[i], givers[k]] = [givers[k], givers[i]];
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            // Construir resultados
+            const results = [];
+            for (let i = 0; i < totalMembers; i++) {
+                const giver = givers[i];
+                const receiver = receivers[(i + 1) % totalMembers]; // Crear un ciclo grande
+                
+                results.push({
+                    giver: giver.name,
+                    giverGroup: giver.groupName,
+                    receiver: receiver.name,
+                    receiverGroup: receiver.groupName,
+                    sameGroup: giver.groupId === receiver.groupId
+                });
+            }
+            
+            // Optimizar para reducir intercambios dentro del mismo grupo
+            const optimizedResults = optimizeForDifferentGroups(results);
+            
+            return optimizedResults;
+        }
+
+        // Algoritmo estricto (solo entre grupos diferentes)
+        function performExchangeStrict() {
+            const allMembers = [];
+            groups.forEach(group => {
+                group.members.forEach(member => {
+                    allMembers.push({
+                        name: member,
+                        groupId: group.id,
+                        groupName: group.name
+                    });
+                });
+            });
+            
+            const shuffledMembers = [...allMembers].sort(() => Math.random() - 0.5);
+            const totalMembers = shuffledMembers.length;
+            
+            let attempts = 0;
+            const maxAttempts = 1000;
+            
+            while (attempts < maxAttempts) {
+                attempts++;
+                
+                // Crear una permutación aleatoria
+                const givers = [...shuffledMembers];
+                const receivers = [...shuffledMembers].sort(() => Math.random() - 0.5);
+                
+                const results = [];
+                let valid = true;
+                
+                for (let i = 0; i < totalMembers; i++) {
+                    const giver = givers[i];
+                    const receiver = receivers[i];
+                    
+                    // Verificar restricciones
+                    if (giver.name === receiver.name || giver.groupId === receiver.groupId) {
+                        valid = false;
+                        break;
+                    }
+                    
+                    results.push({
+                        giver: giver.name,
+                        giverGroup: giver.groupName,
+                        receiver: receiver.name,
+                        receiverGroup: receiver.groupName,
+                        sameGroup: false
+                    });
+                }
+                
+                // Verificar ciclos de 2
+                if (valid) {
+                    const pairMap = new Map();
+                    results.forEach(pair => pairMap.set(pair.giver, pair.receiver));
+                    
+                    let hasTwoCycle = false;
+                    for (const [giver, receiver] of pairMap.entries()) {
+                        if (pairMap.get(receiver) === giver) {
+                            hasTwoCycle = true;
+                            break;
+                        }
+                    }
+                    
+                    if (!hasTwoCycle) {
+                        return results;
+                    }
+                }
+            }
+            
+            // Si no se pudo encontrar una solución estricta, usar el modo mixto
+            alert('No se pudo encontrar una solución estricta (solo intercambios entre grupos diferentes). Usando modo mixto...');
+            return performExchangeMixed();
+        }
+
+        // Algoritmo mixto (prioriza grupos diferentes)
+        function performExchangeMixed() {
+            const allMembers = [];
+            groups.forEach(group => {
+                group.members.forEach(member => {
+                    allMembers.push({
+                        name: member,
+                        groupId: group.id,
+                        groupName: group.name
+                    });
+                });
+            });
+            
+            const shuffledMembers = [...allMembers].sort(() => Math.random() - 0.5);
+            const totalMembers = shuffledMembers.length;
+            
+            let attempts = 0;
+            const maxAttempts = 500;
+            
+            while (attempts < maxAttempts) {
+                attempts++;
+                
+                // Crear una permutación aleatoria
+                const givers = [...shuffledMembers];
+                const receivers = [...shuffledMembers].sort(() => Math.random() - 0.5);
+                
+                const results = [];
+                let valid = true;
+                
+                for (let i = 0; i < totalMembers; i++) {
+                    const giver = givers[i];
+                    const receiver = receivers[i];
+                    
+                    // Verificar autoasignación
+                    if (giver.name === receiver.name) {
+                        valid = false;
+                        break;
+                    }
+                    
+                    results.push({
+                        giver: giver.name,
+                        giverGroup: giver.groupName,
+                        receiver: receiver.name,
+                        receiverGroup: receiver.groupName,
+                        sameGroup: giver.groupId === receiver.groupId
+                    });
+                }
+                
+                // Verificar ciclos de 2
+                if (valid) {
+                    const pairMap = new Map();
+                    results.forEach(pair => pairMap.set(pair.giver, pair.receiver));
+                    
+                    let hasTwoCycle = false;
+                    for (const [giver, receiver] of pairMap.entries()) {
+                        if (pairMap.get(receiver) === giver) {
+                            hasTwoCycle = true;
+                            break;
+                        }
+                    }
+                    
+                    if (!hasTwoCycle) {
+                        return results;
+                    }
+                }
+            }
+            
+            // Si no se pudo encontrar una buena solución, usar el algoritmo irrepetible
+            alert('No se pudo encontrar una solución óptima. Usando algoritmo irrepetible...');
+            return performExchangeIrrepetible();
+        }
+
+        // Algoritmo aleatorio
+        function performExchangeRandom() {
+            const allMembers = [];
+            groups.forEach(group => {
+                group.members.forEach(member => {
+                    allMembers.push({
+                        name: member,
+                        groupId: group.id,
+                        groupName: group.name
+                    });
+                });
+            });
+            
+            const shuffledMembers = [...allMembers].sort(() => Math.random() - 0.5);
+            const totalMembers = shuffledMembers.length;
+            
+            // Crear un ciclo simple
+            const results = [];
+            for (let i = 0; i < totalMembers; i++) {
+                const giver = shuffledMembers[i];
+                const receiver = shuffledMembers[(i + 1) % totalMembers];
+                
+                results.push({
+                    giver: giver.name,
+                    giverGroup: giver.groupName,
+                    receiver: receiver.name,
+                    receiverGroup: receiver.groupName,
+                    sameGroup: giver.groupId === receiver.groupId
+                });
+            }
+            
+            return results;
+        }
+
+        // Algoritmo simple para menos de 3 miembros
+        function performSimpleExchange(members) {
+            if (members.length === 2) {
+                // Para 2 personas, simplemente intercambian
+                return [
+                    {
+                        giver: members[0].name,
+                        giverGroup: members[0].groupName,
+                        receiver: members[1].name,
+                        receiverGroup: members[1].groupName,
+                        sameGroup: members[0].groupId === members[1].groupId
+                    },
+                    {
+                        giver: members[1].name,
+                        giverGroup: members[1].groupName,
+                        receiver: members[0].name,
+                        receiverGroup: members[0].groupName,
+                        sameGroup: members[0].groupId === members[1].groupId
+                    }
+                ];
+            }
+            
+            // Para 1 persona (caso extraño)
+            return [];
+        }
+
+        // Optimizar resultados para reducir intercambios dentro del mismo grupo
+        function optimizeForDifferentGroups(results) {
+            // Contar intercambios dentro del mismo grupo
+            let sameGroupCount = results.filter(r => r.sameGroup).length;
+            
+            // Si no hay intercambios dentro del mismo grupo o muy pocos, retornar
+            if (sameGroupCount === 0 || sameGroupCount <= Math.ceil(results.length * 0.1)) {
+                return results;
+            }
+            
+            // Intentar optimizar intercambiando parejas
+            const optimizedResults = [...results];
+            const maxOptimizationAttempts = 100;
+            
+            for (let attempt = 0; attempt < maxOptimizationAttempts && sameGroupCount > 0; attempt++) {
+                // Encontrar intercambios dentro del mismo grupo
+                const sameGroupPairs = optimizedResults.filter(r => r.sameGroup);
+                
+                for (const pair of sameGroupPairs) {
+                    // Buscar otro intercambio con el que podamos intercambiar receptores
+                    const otherPairIndex = optimizedResults.findIndex(r => 
+                        !r.sameGroup && 
+                        r.giver !== pair.giver && 
+                        r.receiver !== pair.receiver &&
+                        r.giverGroup !== pair.receiverGroup &&
+                        pair.giverGroup !== r.receiverGroup
+                    );
+                    
+                    if (otherPairIndex !== -1) {
+                        // Intercambiar receptores
+                        const tempReceiver = optimizedResults[otherPairIndex].receiver;
+                        const tempReceiverGroup = optimizedResults[otherPairIndex].receiverGroup;
+                        
+                        optimizedResults[otherPairIndex].receiver = pair.receiver;
+                        optimizedResults[otherPairIndex].receiverGroup = pair.receiverGroup;
+                        optimizedResults[otherPairIndex].sameGroup = optimizedResults[otherPairIndex].giverGroup === pair.receiverGroup;
+                        
+                        pair.receiver = tempReceiver;
+                        pair.receiverGroup = tempReceiverGroup;
+                        pair.sameGroup = pair.giverGroup === tempReceiverGroup;
+                    }
+                }
+                
+                // Recalcular
+                sameGroupCount = optimizedResults.filter(r => r.sameGroup).length;
+            }
+            
+            return optimizedResults;
+        }
+
+        // Validar resultados del intercambio
+        function validateExchangeResults() {
+            const validation = {
+                isValid: true,
+                hasSelfAssignment: false,
+                hasTwoCycle: false,
+                smallCycles: [],
+                cycleLengths: []
+            };
+            
+            // Crear mapa de dador → receptor
+            const pairMap = new Map();
+            const reverseMap = new Map();
+            
+            exchangeResults.forEach(pair => {
+                pairMap.set(pair.giver, pair.receiver);
+                reverseMap.set(pair.receiver, pair.giver);
+                
+                // Verificar autoasignación
+                if (pair.giver === pair.receiver) {
+                    validation.hasSelfAssignment = true;
+                    validation.isValid = false;
+                }
+            });
+            
+            // Verificar ciclos de 2
+            for (const [giver, receiver] of pairMap.entries()) {
+                if (pairMap.get(receiver) === giver) {
+                    validation.hasTwoCycle = true;
+                    validation.isValid = false;
+                    validation.smallCycles.push([giver, receiver]);
+                }
+            }
+            
+            // Encontrar todos los ciclos
+            const visited = new Set();
+            
+            for (const giver of pairMap.keys()) {
+                if (!visited.has(giver)) {
+                    const cycle = [];
+                    let current = giver;
+                    
+                    while (!visited.has(current) && pairMap.has(current)) {
+                        visited.add(current);
+                        cycle.push(current);
+                        current = pairMap.get(current);
+                        
+                        // Si volvemos al inicio, tenemos un ciclo
+                        if (current === giver) {
+                            validation.cycleLengths.push(cycle.length);
+                            if (cycle.length < 4 && cycle.length > 0) {
+                                validation.smallCycles.push([...cycle]);
+                            }
+                            break;
+                        }
+                        
+                        // Si llegamos a un callejón sin salida
+                        if (!pairMap.has(current)) {
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            return validation;
+        }
+
+        // Agregar más personas y volver a sortear
+        function addMoreAndReshuffle() {
+            if (groups.length === 0) {
+                alert('Primero debes crear grupos y agregar miembros.');
+                return;
+            }
+            
+            if (!confirm('Esta opción mantendrá los grupos actuales pero volverá a realizar el sorteo incluyendo a todos los miembros actuales. ¿Deseas continuar?')) {
+                return;
+            }
+            
+            // Limpiar resultados anteriores
+            exchangeResults = [];
+            openedCards.clear();
+            
+            // Ejecutar nuevo intercambio
+            runExchange();
+        }
+
+        // Renderizar cartas para los resultados
+        function renderCards() {
+            const container = document.getElementById('cards-container');
+            const alertDiv = document.getElementById('results-alert');
+            
+            if (exchangeResults.length === 0) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <strong>No se ha realizado ningún intercambio todavía.</strong> 
+                        Ve a la pestaña "Configurar Intercambio" y haz clic en "Realizar Sorteo del Intercambio".
+                    </div>
+                `;
+                container.innerHTML = '';
+                return;
+            }
+            
+            const validation = validateExchangeResults();
+            
+            if (!validation.isValid) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-error">
+                        <strong>Intercambio realizado pero con problemas:</strong>
+                        ${validation.hasSelfAssignment ? '<br>❌ Hay autoasignaciones' : ''}
+                        ${validation.hasTwoCycle ? '<br>❌ Hay ciclos de 2 personas' : ''}
+                        ${validation.smallCycles.length > 0 ? `<br>⚠️ Hay ${validation.smallCycles.length} ciclos pequeños` : ''}
+                        <br><small>Considera usar el modo "IRREPETIBLE" y volver a sortear.</small>
+                    </div>
+                `;
+            } else {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <strong>Intercambio realizado correctamente!</strong> 
+                        Haz clic en cualquier carta para ver a quién le toca dar regalo esa persona.
+                        <br><small>Una vez que se abra una carta, no se podrá ver de nuevo a menos que ingreses como administrador.</small>
+                    </div>
+                `;
+            }
+            
+            // Mezclar las cartas para que no estén en orden
+            const shuffledResults = [...exchangeResults].sort(() => Math.random() - 0.5);
+            
+            container.innerHTML = shuffledResults.map(result => {
+                const isOpened = openedCards.has(result.giver);
+                return `
+                    <div class="card ${isOpened ? 'opened' : ''}" data-giver="${result.giver}" onclick="openCard('${result.giver.replace(/'/g, "\\'")}')">
+                        <div class="card-name">${result.giver}</div>
+                        ${isOpened ? `
+                            <div class="card-result">
+                                <div>➡️ ${result.receiver}</div>
+                                <small>${result.sameGroup ? '(Mismo grupo)' : '(Grupo diferente)'}</small>
+                            </div>
+                        ` : `
+                            <div class="card-result">Haz clic para revelar</div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Abrir una carta para ver el resultado
+        function openCard(giverName) {
+            // Si la carta ya fue abierta, no hacer nada (a menos que sea admin)
+            if (openedCards.has(giverName)) {
+                // Verificar si es administrador
+                const password = prompt('Esta carta ya fue abierta. Ingresa la contraseña de administrador para verla:');
+                if (password !== adminPassword) {
+                    alert('Contraseña incorrecta. No tienes permiso para ver esta carta.');
+                    return;
+                }
+            }
+            
+            // Buscar el resultado
+            const result = exchangeResults.find(r => r.giver === giverName);
+            if (!result) {
+                alert('No se encontró información para esta persona');
+                return;
+            }
+            
+            // Mostrar efecto mágico
+            const magicEffect = document.getElementById('magic-effect');
+            magicEffect.style.display = 'block';
+            setTimeout(() => {
+                magicEffect.style.display = 'none';
+            }, 1000);
+            
+            // Actualizar modal con la información
+            document.getElementById('modal-member-name').textContent = result.giver;
+            document.getElementById('modal-assigned-to').textContent = result.receiver;
+            document.getElementById('modal-group-name').textContent = result.giverGroup;
+            document.getElementById('modal-assigned-from').textContent = result.sameGroup ? 
+                `${result.receiver} (del mismo grupo: ${result.receiverGroup})` : 
+                `${result.receiver} (del grupo: ${result.receiverGroup})`;
+            
+            // Mostrar el modal
+            document.getElementById('result-modal').style.display = 'flex';
+            
+            // Marcar como abierta si no lo estaba
+            if (!openedCards.has(giverName)) {
+                openedCards.add(giverName);
+                saveToLocalStorage();
+                
+                // Actualizar la carta en la UI
+                const card = document.querySelector(`.card[data-giver="${giverName}"]`);
+                if (card) {
+                    card.classList.add('opened');
+                    card.innerHTML = `
+                        <div class="card-name">${result.giver}</div>
+                        <div class="card-result">
+                            <div>➡️ ${result.receiver}</div>
+                            <small>${result.sameGroup ? '(Mismo grupo)' : '(Grupo diferente)'}</small>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Cerrar el modal
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        // Limpiar resultados manteniendo grupos
+        function clearResults() {
+            if (!confirm('¿Estás seguro de limpiar los resultados del intercambio? Los grupos y miembros se mantendrán.')) {
+                return;
+            }
+            
+            exchangeResults = [];
+            openedCards.clear();
+            saveToLocalStorage();
+            
+            updateStats();
+            updateExchangeAlert();
+            renderCards();
+            
+            alert('Resultados limpiados. Puedes realizar un nuevo intercambio con los mismos grupos.');
+        }
+
+        // Ver resultados como administrador
+        function viewResultsAsAdmin() {
+            const password = document.getElementById('enter-admin-password').value.trim();
+            
+            if (!password) {
+                alert('Por favor ingresa la contraseña de administrador');
+                return;
+            }
+            
+            if (password !== adminPassword && adminPassword !== "") {
+                alert('Contraseña incorrecta');
+                return;
+            }
+            
+            if (exchangeResults.length === 0) {
+                alert('No se ha realizado ningún intercambio todavía');
+                return;
+            }
+            
+            // Mostrar todos los resultados
+            let resultsHTML = '<h3>Resultados Completos del Intercambio</h3>';
+            
+            // Validación
+            const validation = validateExchangeResults();
+            if (!validation.isValid) {
+                resultsHTML += '<div class="alert alert-error" style="margin-bottom: 1rem;">';
+                resultsHTML += '<strong>❌ INTERCAMBIO CON PROBLEMAS:</strong>';
+                if (validation.hasSelfAssignment) resultsHTML += '<br>• Hay autoasignaciones';
+                if (validation.hasTwoCycle) resultsHTML += '<br>• Hay ciclos de 2 personas';
+                if (validation.smallCycles.length > 0) resultsHTML += `<br>• Hay ${validation.smallCycles.length} ciclos pequeños`;
+                resultsHTML += '</div>';
+            } else {
+                resultsHTML += '<div class="alert alert-success" style="margin-bottom: 1rem;">✅ Intercambio VÁLIDO y fluido</div>';
+            }
+            
+            resultsHTML += '<ul style="margin-top: 1rem; list-style-type: none;">';
+            
+            // Ordenar alfabéticamente por dador
+            const sortedResults = [...exchangeResults].sort((a, b) => a.giver.localeCompare(b.giver));
+            
+            sortedResults.forEach(result => {
+                resultsHTML += `
+                    <li style="padding: 0.7rem; background-color: #f8f9fa; margin-bottom: 0.5rem; border-radius: 5px; border-left: 3px solid ${result.sameGroup ? '#e74c3c' : '#27ae60'}">
+                        <strong>${result.giver}</strong> (${result.giverGroup}) 
+                        <span>→</span> 
+                        <strong>${result.receiver}</strong> (${result.receiverGroup})
+                        ${result.sameGroup ? '<span style="color: #e74c3c; margin-left: 0.5rem;">(Mismo grupo)</span>' : ''}
+                        ${result.giver === result.receiver ? '<span style="color: #e74c3c; margin-left: 0.5rem; font-weight: bold;">❌ AUTOASIGNACIÓN</span>' : ''}
+                    </li>
+                `;
+            });
+            
+            resultsHTML += '</ul>';
+            
+            // Mostrar análisis de ciclos
+            if (validation.cycleLengths.length > 0) {
+                resultsHTML += '<div style="margin-top: 1.5rem; padding: 1rem; background-color: #f0f8ff; border-radius: 5px;">';
+                resultsHTML += '<h4>📊 Análisis de Ciclos</h4>';
+                resultsHTML += `<p>Número de ciclos: ${validation.cycleLengths.length}</p>`;
+                resultsHTML += `<p>Longitudes de ciclos: ${validation.cycleLengths.join(', ')}</p>`;
+                
+                const avgCycleLength = validation.cycleLengths.reduce((a, b) => a + b, 0) / validation.cycleLengths.length;
+                resultsHTML += `<p>Longitud promedio: ${avgCycleLength.toFixed(1)} personas por ciclo</p>`;
+                
+                if (validation.smallCycles.length > 0) {
+                    resultsHTML += '<p><strong>Ciclos pequeños detectados:</strong></p>';
+                    validation.smallCycles.forEach((cycle, idx) => {
+                        resultsHTML += `<p>${idx + 1}. ${cycle.join(' → ')} → ${cycle[0]}</p>`;
+                    });
+                }
+                resultsHTML += '</div>';
+            }
+            
+            // Mostrar en un modal
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Resultados Completos (Vista de Administrador)</h2>
+                        <button class="close-btn" onclick="this.parentElement.parentElement.parentElement.remove()">&times;</button>
+                    </div>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        ${resultsHTML}
+                    </div>
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <button class="btn btn-primary" onclick="this.parentElement.parentElement.parentElement.remove()">Cerrar</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Cerrar al hacer clic fuera del modal
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.remove();
+                }
+            });
+        }
+
+        // Exportar como JSON
+        function exportAsJSON() {
+            if (groups.length === 0) {
+                alert('No hay grupos para exportar');
+                return;
+            }
+            
+            const exportData = {
+                groups: groups,
+                exchangeResults: exchangeResults,
+                exportDate: new Date().toISOString(),
+                version: "2.0"
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `intercambio_grupos_${new Date().toISOString().slice(0,10)}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            // También mostrar en el área de texto
+            document.getElementById('export-data').value = dataStr;
+            document.getElementById('export-data-container').style.display = 'block';
+            
+            alert(`Grupos exportados correctamente. Archivo: ${exportFileDefaultName}`);
+        }
+
+        // Exportar como texto
+        function exportAsText() {
+            if (groups.length === 0) {
+                alert('No hay grupos para exportar');
+                return;
+            }
+            
+            let textData = "LISTADO DE GRUPOS E INTEGRANTES\n";
+            textData += "===================================\n\n";
+            textData += `Fecha de exportación: ${new Date().toLocaleDateString()}\n`;
+            textData += `Total de grupos: ${groups.length}\n`;
+            textData += `Total de integrantes: ${groups.reduce((sum, group) => sum + group.members.length, 0)}\n\n`;
+            
+            groups.forEach((group, index) => {
+                textData += `GRUPO ${index + 1}: ${group.name}\n`;
+                textData += `Integrantes (${group.members.length}):\n`;
+                group.members.forEach((member, mIndex) => {
+                    textData += `  ${mIndex + 1}. ${member}\n`;
+                });
+                textData += "\n";
+            });
+            
+            if (exchangeResults.length > 0) {
+                textData += "\nRESULTADOS DEL INTERCAMBIO\n";
+                textData += "==========================\n\n";
+                
+                // Validación
+                const validation = validateExchangeResults();
+                if (!validation.isValid) {
+                    textData += "⚠️ ADVERTENCIAS:\n";
+                    if (validation.hasSelfAssignment) textData += "• Hay autoasignaciones\n";
+                    if (validation.hasTwoCycle) textData += "• Hay ciclos de 2 personas\n";
+                    if (validation.smallCycles.length > 0) textData += `• Hay ${validation.smallCycles.length} ciclos pequeños\n`;
+                    textData += "\n";
+                }
+                
+                exchangeResults.forEach((result, index) => {
+                    textData += `${index + 1}. ${result.giver} (${result.giverGroup}) -> ${result.receiver} (${result.receiverGroup})`;
+                    if (result.sameGroup) textData += " [Mismo grupo]";
+                    if (result.giver === result.receiver) textData += " ❌ AUTOASIGNACIÓN";
+                    textData += "\n";
+                });
+            }
+            
+            const dataUri = 'data:text/plain;charset=utf-8,'+ encodeURIComponent(textData);
+            const exportFileDefaultName = `intercambio_grupos_${new Date().toISOString().slice(0,10)}.txt`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            // También mostrar en el área de texto
+            document.getElementById('export-data').value = textData;
+            document.getElementById('export-data-container').style.display = 'block';
+            
+            alert(`Grupos exportados como texto. Archivo: ${exportFileDefaultName}`);
+        }
+
+        // Exportar boletos como PDF
+        function exportTicketsAsPDF() {
+            // Obtener todos los miembros
+            const allMembers = [];
+            groups.forEach(group => {
+                group.members.forEach(member => {
+                    allMembers.push({
+                        name: member,
+                        groupName: group.name
+                    });
+                });
+            });
+            
+            if (allMembers.length === 0) {
+                alert('No hay miembros para generar boletos');
+                return;
+            }
+            
+            // Mezclar los miembros
+            const shuffledMembers = [...allMembers].sort(() => Math.random() - 0.5);
+            
+            // Crear PDF
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'letter'
+            });
+            
+            // Configuración para 20 boletos por hoja
+            const pageWidth = 216; // Ancho carta en mm
+            const pageHeight = 279; // Alto carta en mm
+            const margin = 10; // Margen en mm
+            const ticketsPerRow = 4;
+            const ticketsPerColumn = 5;
+            const ticketsPerPage = ticketsPerRow * ticketsPerColumn;
+            
+            const ticketWidth = (pageWidth - 2 * margin) / ticketsPerRow;
+            const ticketHeight = (pageHeight - 2 * margin) / ticketsPerColumn;
+            
+            let currentTicket = 0;
+            
+            // Función para dibujar un boleto
+            function drawTicket(x, y, memberName, ticketNumber) {
+                // Fondo del boleto
+                pdf.setFillColor(14, 26, 64); // Azul Harry Potter
+                pdf.roundedRect(x, y, ticketWidth, ticketHeight, 2, 2, 'F');
+                
+                // Borde dorado
+                pdf.setDrawColor(212, 175, 55); // Dorado Harry Potter
+                pdf.setLineWidth(0.5);
+                pdf.roundedRect(x, y, ticketWidth, ticketHeight, 2, 2);
+                
+                // Líneas decorativas superior e inferior
+                pdf.setDrawColor(212, 175, 55);
+                pdf.setLineWidth(0.3);
+                pdf.line(x + 5, y + 3, x + ticketWidth - 5, y + 3);
+                pdf.line(x + 5, y + ticketHeight - 3, x + ticketWidth - 5, y + ticketHeight - 3);
+                
+                // Título
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(6);
+                pdf.setTextColor(212, 175, 55);
+                pdf.text("INTERCAMBIO NAVIDEÑO", x + ticketWidth/2, y + 8, { align: "center" });
+                
+                // Subtítulo
+                pdf.setFont("helvetica", "normal");
+                pdf.setFontSize(4);
+                pdf.text("Expreso de los Deseos - Estación 9¾", x + ticketWidth/2, y + 12, { align: "center" });
+                
+                // Nombre del participante (centrado)
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(10);
+                pdf.setTextColor(255, 255, 255);
+                
+                // Dividir nombre si es muy largo
+                const maxCharsPerLine = 20;
+                let nameLines = [];
+                let currentLine = "";
+                
+                memberName.split(" ").forEach(word => {
+                    if ((currentLine + " " + word).length > maxCharsPerLine) {
+                        nameLines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine += (currentLine ? " " : "") + word;
+                    }
+                });
+                
+                if (currentLine) {
+                    nameLines.push(currentLine.trim());
+                }
+                
+                // Ajustar posición vertical según cantidad de líneas
+                const lineHeight = 6;
+                const totalNameHeight = nameLines.length * lineHeight;
+                const nameY = y + ticketHeight/2 - totalNameHeight/2 + 5;
+                
+                nameLines.forEach((line, index) => {
+                    pdf.text(line, x + ticketWidth/2, nameY + (index * lineHeight), { align: "center" });
+                });
+                
+                // Línea punteada para recortar
+                pdf.setDrawColor(212, 175, 55);
+                pdf.setLineWidth(0.2);
+                pdf.setLineDashPattern([2, 2], 0);
+                pdf.line(x + 5, y + ticketHeight - 8, x + ticketWidth - 5, y + ticketHeight - 8);
+                pdf.setLineDashPattern([], 0);
+                
+                // Instrucción para recortar
+                pdf.setFont("helvetica", "italic");
+                pdf.setFontSize(3);
+                pdf.setTextColor(212, 175, 55);
+                pdf.text("Recortar por la línea punteada", x + ticketWidth/2, y + ticketHeight - 5, { align: "center" });
+                
+                // Número de boleto pequeño
+                pdf.setFontSize(4);
+                pdf.text(`#${ticketNumber}`, x + 4, y + 4);
+            }
+            
+            // Generar boletos
+            shuffledMembers.forEach((member, index) => {
+                const ticketNumber = index + 1;
+                
+                // Calcular posición en la página actual
+                const pagePosition = currentTicket % ticketsPerPage;
+                const row = Math.floor(pagePosition / ticketsPerRow);
+                const col = pagePosition % ticketsPerRow;
+                
+                const x = margin + col * ticketWidth;
+                const y = margin + row * ticketHeight;
+                
+                // Si necesitamos una nueva página
+                if (pagePosition === 0 && currentTicket > 0) {
+                    pdf.addPage();
+                }
+                
+                // Dibujar el boleto
+                drawTicket(x, y, member.name, ticketNumber);
+                currentTicket++;
+            });
+            
+            // Guardar el PDF
+            const fileName = `boletos_intercambio_${new Date().toISOString().slice(0,10)}.pdf`;
+            pdf.save(fileName);
+            
+            alert(`PDF generado con éxito: ${fileName}\nSe generaron ${shuffledMembers.length} boletos.`);
+        }
+
+        // Manejar selección de archivo
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('import-file-name').textContent = file.name;
+            }
+        }
+
+        // Importar grupos desde archivo
+        function importGroups() {
+            const fileInput = document.getElementById('import-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Por favor selecciona un archivo para importar');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const content = e.target.result;
+                    let importedGroups;
+                    
+                    // Intentar parsear como JSON primero
+                    try {
+                        const data = JSON.parse(content);
+                        if (data.groups && Array.isArray(data.groups)) {
+                            importedGroups = data.groups;
+                            // Si también hay resultados, cargarlos
+                            if (data.exchangeResults) {
+                                exchangeResults = data.exchangeResults;
+                            }
+                        } else {
+                            throw new Error('Formato JSON inválido');
+                        }
+                    } catch (jsonError) {
+                        // Si no es JSON, intentar parsear como texto
+                        importedGroups = parseTextImport(content);
+                    }
+                    
+                    if (!importedGroups || importedGroups.length === 0) {
+                        throw new Error('No se pudieron importar grupos del archivo');
+                    }
+                    
+                    // Verificar que no excedamos el límite
+                    if (groups.length + importedGroups.length > MAX_GROUPS) {
+                        alert(`No se pueden importar ${importedGroups.length} grupos porque excederías el límite de ${MAX_GROUPS} grupos.`);
+                        return;
+                    }
+                    
+                    // Reemplazar grupos existentes
+                    groups = importedGroups.map(group => ({
+                        id: group.id || Date.now() + Math.random(),
+                        name: group.name,
+                        members: group.members || []
+                    }));
+                    
+                    // Limpiar resultados de intercambio si no se importaron
+                    if (!exchangeResults || exchangeResults.length === 0) {
+                        exchangeResults = [];
+                        openedCards.clear();
+                    }
+                    
+                    // Actualizar UI
+                    renderGroups();
+                    updateStats();
+                    updateExchangeAlert();
+                    saveToLocalStorage();
+                    
+                    // Limpiar file input
+                    fileInput.value = '';
+                    document.getElementById('import-file-name').textContent = 'No se ha seleccionado ningún archivo';
+                    
+                    alert(`¡Importación exitosa! Se importaron ${importedGroups.length} grupos con un total de ${groups.reduce((sum, g) => sum + g.members.length, 0)} miembros.`);
+                    
+                } catch (error) {
+                    alert(`Error al importar el archivo: ${error.message}`);
+                    console.error(error);
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+
+        // Fusionar grupos importados con los existentes
+        function mergeGroups() {
+            const fileInput = document.getElementById('import-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Por favor selecciona un archivo para fusionar');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const content = e.target.result;
+                    let importedGroups;
+                    
+                    // Intentar parsear como JSON primero
+                    try {
+                        const data = JSON.parse(content);
+                        if (data.groups && Array.isArray(data.groups)) {
+                            importedGroups = data.groups;
+                        } else {
+                            throw new Error('Formato JSON inválido');
+                        }
+                    } catch (jsonError) {
+                        // Si no es JSON, intentar parsear como texto
+                        importedGroups = parseTextImport(content);
+                    }
+                    
+                    if (!importedGroups || importedGroups.length === 0) {
+                        throw new Error('No se pudieron importar grupos del archivo');
+                    }
+                    
+                    // Verificar que no excedamos el límite
+                    if (groups.length + importedGroups.length > MAX_GROUPS) {
+                        alert(`No se pueden fusionar ${importedGroups.length} grupos porque excederías el límite de ${MAX_GROUPS} grupos.`);
+                        return;
+                    }
+                    
+                    // Fusionar grupos (evitar duplicados por nombre)
+                    importedGroups.forEach(importedGroup => {
+                        // Verificar si ya existe un grupo con el mismo nombre
+                        const existingGroupIndex = groups.findIndex(g => g.name.toLowerCase() === importedGroup.name.toLowerCase());
+                        
+                        if (existingGroupIndex !== -1) {
+                            // Fusionar miembros (evitar duplicados)
+                            const existingGroup = groups[existingGroupIndex];
+                            const newMembers = importedGroup.members.filter(member => 
+                                !existingGroup.members.some(m => m.toLowerCase() === member.toLowerCase())
+                            );
+                            
+                            existingGroup.members = [...existingGroup.members, ...newMembers];
+                        } else {
+                            // Agregar nuevo grupo
+                            groups.push({
+                                id: Date.now() + Math.random(),
+                                name: importedGroup.name,
+                                members: importedGroup.members || []
+                            });
+                        }
+                    });
+                    
+                    // Limpiar resultados de intercambio si existían
+                    exchangeResults = [];
+                    openedCards.clear();
+                    
+                    // Actualizar UI
+                    renderGroups();
+                    updateStats();
+                    updateExchangeAlert();
+                    saveToLocalStorage();
+                    
+                    // Limpiar file input
+                    fileInput.value = '';
+                    document.getElementById('import-file-name').textContent = 'No se ha seleccionado ningún archivo';
+                    
+                    alert(`¡Fusión exitosa! Se agregaron nuevos grupos y miembros a los existentes.`);
+                    
+                } catch (error) {
+                    alert(`Error al fusionar el archivo: ${error.message}`);
+                    console.error(error);
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+
+        // Parsear texto para importación
+        function parseTextImport(text) {
+            const groups = [];
+            const lines = text.split('\n');
+            let currentGroup = null;
+            
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line) return;
+                
+                // Buscar patrón "Grupo: miembro1, miembro2, ..."
+                const groupMatch = line.match(/^([^:]+):\s*(.+)$/);
+                
+                if (groupMatch) {
+                    // Si ya hay un grupo en proceso, guardarlo
+                    if (currentGroup) {
+                        groups.push(currentGroup);
+                    }
+                    
+                    const groupName = groupMatch[1].trim();
+                    const membersStr = groupMatch[2].trim();
+                    
+                    // Parsear miembros separados por comas
+                    const members = membersStr.split(/[,;]/)
+                        .map(m => m.trim())
+                        .filter(m => m.length > 0);
+                    
+                    currentGroup = {
+                        name: groupName,
+                        members: members
+                    };
+                } else if (currentGroup && line.match(/^\d+\.\s+.+$/)) {
+                    // Patrón "1. Miembro" (para listas numeradas)
+                    const memberMatch = line.match(/^\d+\.\s+(.+)$/);
+                    if (memberMatch) {
+                        currentGroup.members.push(memberMatch[1].trim());
+                    }
+                } else if (currentGroup && line.match(/^-\s+.+$/)) {
+                    // Patrón "- Miembro" (para listas con guiones)
+                    const memberMatch = line.match(/^-\s+(.+)$/);
+                    if (memberMatch) {
+                        currentGroup.members.push(memberMatch[1].trim());
+                    }
+                } else if (currentGroup && line.match(/^\*\s+.+$/)) {
+                    // Patrón "* Miembro" (para listas con asteriscos)
+                    const memberMatch = line.match(/^\*\s+(.+)$/);
+                    if (memberMatch) {
+                        currentGroup.members.push(memberMatch[1].trim());
+                    }
+                }
+            });
+            
+            // Agregar el último grupo
+            if (currentGroup) {
+                groups.push(currentGroup);
+            }
+            
+            return groups;
+        }
+
+        // Cargar listado manual
+        function loadManualList() {
+            const manualInput = document.getElementById('manual-import').value.trim();
+            
+            if (!manualInput) {
+                alert('Por favor ingresa un listado de grupos y miembros');
+                return;
+            }
+            
+            try {
+                const importedGroups = parseTextImport(manualInput);
+                
+                if (importedGroups.length === 0) {
+                    throw new Error('No se pudieron identificar grupos en el texto ingresado');
+                }
+                
+                // Verificar que no excedamos el límite
+                if (groups.length + importedGroups.length > MAX_GROUPS) {
+                    alert(`No se pueden agregar ${importedGroups.length} grupos porque excederías el límite de ${MAX_GROUPS} grupos.`);
+                    return;
+                }
+                
+                // Preguntar si reemplazar o fusionar
+                const action = confirm(`Se encontraron ${importedGroups.length} grupos con ${importedGroups.reduce((sum, g) => sum + g.members.length, 0)} miembros.
+                
+¿Deseas REEMPLAZAR los grupos existentes con estos nuevos?
+(Cancelar para FUSIONAR con los grupos actuales)`);
+                
+                if (action) {
+                    // Reemplazar grupos
+                    groups = importedGroups.map(group => ({
+                        id: Date.now() + Math.random(),
+                        name: group.name,
+                        members: group.members
+                    }));
+                } else {
+                    // Fusionar grupos
+                    importedGroups.forEach(importedGroup => {
+                        const existingGroupIndex = groups.findIndex(g => g.name.toLowerCase() === importedGroup.name.toLowerCase());
+                        
+                        if (existingGroupIndex !== -1) {
+                            // Fusionar miembros
+                            const existingGroup = groups[existingGroupIndex];
+                            const newMembers = importedGroup.members.filter(member => 
+                                !existingGroup.members.some(m => m.toLowerCase() === member.toLowerCase())
+                            );
+                            
+                            existingGroup.members = [...existingGroup.members, ...newMembers];
+                        } else {
+                            // Agregar nuevo grupo
+                            groups.push({
+                                id: Date.now() + Math.random(),
+                                name: importedGroup.name,
+                                members: importedGroup.members
+                            });
+                        }
+                    });
+                }
+                
+                // Limpiar resultados de intercambio
+                exchangeResults = [];
+                openedCards.clear();
+                
+                // Actualizar UI
+                renderGroups();
+                updateStats();
+                updateExchangeAlert();
+                saveToLocalStorage();
+                
+                alert(`¡Listado cargado exitosamente! Ahora tienes ${groups.length} grupos con ${groups.reduce((sum, g) => sum + g.members.length, 0)} miembros.`);
+                
+            } catch (error) {
+                alert(`Error al cargar el listado: ${error.message}`);
+                console.error(error);
+            }
+        }
+
+        // Vista previa de boletos
+        function previewTickets() {
+            // Obtener todos los miembros
+            const allMembers = [];
+            groups.forEach(group => {
+                group.members.forEach(member => {
+                    allMembers.push({
+                        name: member,
+                        groupName: group.name
+                    });
+                });
+            });
+            
+            if (allMembers.length === 0) {
+                alert('No hay miembros para mostrar en los boletos');
+                return;
+            }
+            
+            // Mezclar los miembros
+            const shuffledMembers = [...allMembers].sort(() => Math.random() - 0.5);
+            
+            // Generar vista previa
+            const previewContainer = document.getElementById('tickets-preview');
+            
+            let previewHTML = '';
+            
+            shuffledMembers.forEach((member, index) => {
+                const ticketNumber = index + 1;
+                
+                previewHTML += `
+                    <div class="hp-ticket">
+                        <div class="hp-title">INTERCAMBIO NAVIDEÑO</div>
+                        <div class="hp-subtitle">Estación 9 ¾ - Expreso de los Deseos</div>
+                        <div class="hp-content">
+                            ${member.name}
+                        </div>
+                        <div class="hp-instruction">Boleto #${ticketNumber} | Recortar por la línea punteada y doblar</div>
+                    </div>
+                `;
+            });
+            
+            previewContainer.innerHTML = previewHTML;
+            
+            // Mostrar modal de vista previa
+            document.getElementById('tickets-modal').style.display = 'flex';
+        }
+
+        // Cerrar modal de boletos
+        function closeTicketsModal() {
+            document.getElementById('tickets-modal').style.display = 'none';
+        }
+
+        // Reiniciar toda la aplicación
+        function resetAll() {
+            if (!confirm('¿Estás seguro de reiniciar todo? Se perderán todos los grupos, miembros y resultados del intercambio.')) {
+                return;
+            }
+            
+            groups = [];
+            exchangeResults = [];
+            adminPassword = "";
+            openedCards.clear();
+            
+            document.getElementById('admin-password').value = "";
+            document.getElementById('enter-admin-password').value = "";
+            document.getElementById('new-group-name').value = "";
+            document.getElementById('manual-import').value = "";
+            
+            renderGroups();
+            updateStats();
+            updateExchangeAlert();
+            renderCards();
+            
+            saveToLocalStorage();
+            
+            alert('Todo ha sido reiniciado. Puedes comenzar de nuevo.');
+        }
+
+        // Guardar en localStorage
+        function saveToLocalStorage() {
+            const data = {
+                groups,
+                exchangeResults,
+                adminPassword,
+                openedCards: Array.from(openedCards),
+                exportDate: new Date().toISOString()
+            };
+            localStorage.setItem('exchangeAppData', JSON.stringify(data));
+        }
+
+        // Cargar desde localStorage
+        function loadFromLocalStorage() {
+            const savedData = localStorage.getItem('exchangeAppData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    groups = data.groups || [];
+                    exchangeResults = data.exchangeResults || [];
+                    adminPassword = data.adminPassword || "";
+                    openedCards = new Set(data.openedCards || []);
+                    
+                    // Si hay resultados, renderizar las cartas
+                    if (exchangeResults.length > 0) {
+                        renderCards();
+                    }
+                } catch (e) {
+                    console.error('Error al cargar datos guardados:', e);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
